@@ -130,7 +130,7 @@ export async function forgotPassword(email) {
             {
                 redirectTo:
                     window.location.origin +
-                    "/cybercyclopedia/reset-password.html"
+                   "/reset-password.html"
             }
         );
 
@@ -206,7 +206,7 @@ export async function protectDashboard() {
     if (error || !data.session) {
 
         window.location.href =
-            "/cybercyclopedia/login.html";
+            "/login.html"
 
         return null;
     }
