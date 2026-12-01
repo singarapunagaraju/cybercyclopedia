@@ -3,9 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Register | CyberCyclopedia</title>
 
@@ -20,15 +18,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            background:
-                #0b1120;
-
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
             color: #ffffff;
         }
 
@@ -43,8 +34,7 @@
             border: 1px solid #263244;
             border-radius: 12px;
             padding: 32px;
-            box-shadow:
-                0 10px 40px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
         }
 
         .logo {
@@ -75,13 +65,10 @@
             width: 100%;
             padding: 12px 14px;
             margin-bottom: 18px;
-
             border: 1px solid #374151;
             border-radius: 7px;
-
             background: #0f172a;
             color: #ffffff;
-
             font-size: 15px;
             outline: none;
         }
@@ -93,16 +80,12 @@
         button {
             width: 100%;
             padding: 12px;
-
             border: none;
             border-radius: 7px;
-
             background: #2563eb;
             color: white;
-
             font-size: 15px;
             font-weight: 600;
-
             cursor: pointer;
         }
 
@@ -156,155 +139,114 @@
     </style>
 </head>
 
-
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <div class="card">
+        <div class="card">
 
-        <div class="logo">
-            <h1>CyberCyclopedia</h1>
-        </div>
+            <div class="logo">
+                <h1>CyberCyclopedia</h1>
+            </div>
 
-        <p class="subtitle">
-            Create your account
-        </p>
+            <p class="subtitle">
+                Create your account
+            </p>
 
+            <form id="registerForm">
 
-        <!-- REGISTRATION FORM -->
+                <label for="email">Email Address</label>
 
-        <form id="registerForm">
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
 
-            <label for="email">
-                Email Address
-            </label>
+                <label for="password">Password</label>
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-                autocomplete="email"
-            >
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                    autocomplete="new-password"
+                >
 
+                <label for="confirmPassword">Confirm Password</label>
 
-            <label for="password">
-                Password
-            </label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Enter password again"
+                    minlength="6"
+                    required
+                    autocomplete="new-password"
+                >
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Create a password"
-                required
-                minlength="6"
-                autocomplete="new-password"
-            >
+                <button type="submit" id="registerButton">
+                    Create Account
+                </button>
 
+            </form>
 
-            <label for="confirmPassword">
-                Confirm Password
-            </label>
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite">
+            </div>
 
-            <input
-                type="password"
-                id="confirmPassword"
-                name="confirmPassword"
-                placeholder="Enter password again"
-                required
-                minlength="6"
-                autocomplete="new-password"
-            >
-
-
-            <button
-                type="submit"
-                id="registerButton">
-                Create Account
-            </button>
-
-        </form>
-
-
-        <!-- MESSAGE AREA -->
-
-        <div
-            id="message"
-            class="message">
-        </div>
-
-
-        <!-- LOGIN LINK -->
-
-        <div class="login-link">
-
-            Already have an account?
-
-            <a href="login.html">
-                Login
-            </a>
+            <div class="login-link">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </div>
 
         </div>
 
     </div>
 
-</div>
+    <script type="module">
+
+        import { signUpUser } from "./auth.js";
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+        const registerButton =
+            document.getElementById("registerButton");
+
+        const message =
+            document.getElementById("message");
 
 
-<!-- ==========================================
-     REGISTRATION JAVASCRIPT
-     ========================================== -->
+        function showMessage(text, type) {
 
-<script type="module">
+            message.textContent = text;
 
-    import { signUpUser }
-        from "./auth.js";
+            message.className = "message " + type;
+        }
 
 
-    const registerForm =
-        document.getElementById("registerForm");
-
-    const registerButton =
-        document.getElementById("registerButton");
-
-    const message =
-        document.getElementById("message");
-
-
-    function showMessage(text, type) {
-
-        message.textContent = text;
-
-        message.className =
-            "message " + type;
-    }
-
-
-    registerForm.addEventListener(
-        "submit",
-        async function (event) {
+        registerForm.addEventListener("submit", async (event) => {
 
             event.preventDefault();
 
-
             const email =
-                document.getElementById("email")
-                    .value
-                    .trim();
+                document.getElementById("email").value.trim();
 
             const password =
-                document.getElementById("password")
-                    .value;
+                document.getElementById("password").value;
 
             const confirmPassword =
-                document.getElementById("confirmPassword")
-                    .value;
+                document.getElementById("confirmPassword").value;
 
-
-            // Check passwords
 
             if (password !== confirmPassword) {
 
@@ -317,67 +259,55 @@
             }
 
 
-            // Disable button
-
             registerButton.disabled = true;
 
-            registerButton.textContent =
-                "Creating Account...";
+            registerButton.textContent = "Creating Account...";
+
+            message.className = "message";
 
 
             try {
 
-                const data =
-                    await signUpUser(
-                        email,
-                        password
+                const data = await signUpUser(email, password);
+
+                if (data.user && !data.session) {
+
+                    showMessage(
+                        "Account created! Please check your email and confirm your account before logging in.",
+                        "success"
                     );
 
+                } else {
 
-                console.log(
-                    "Registration successful:",
-                    data
-                );
+                    showMessage(
+                        "Registration successful! Your account has been created.",
+                        "success"
+                    );
 
-
-                showMessage(
-                    "Registration successful! Please check your email to confirm your account.",
-                    "success"
-                );
-
+                }
 
                 registerForm.reset();
 
-            }
+            } catch (error) {
 
-            catch (error) {
-
-                console.error(
-                    "Registration error:",
-                    error
-                );
-
+                console.error("Registration error:", error);
 
                 showMessage(
-                    error.message ||
-                    "Registration failed. Please try again.",
+                    error.message || "Registration failed. Please try again.",
                     "error"
                 );
 
-            }
-
-            finally {
+            } finally {
 
                 registerButton.disabled = false;
 
-                registerButton.textContent =
-                    "Create Account";
+                registerButton.textContent = "Create Account";
 
             }
 
-        }
-    );
+        });
 
-</script>
+    </script>
 
 </body>
+</html>
