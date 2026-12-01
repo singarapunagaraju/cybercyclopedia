@@ -1,1 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CyberCyclopedia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 28px;
+            color: #38bdf8;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border: 1px solid #374151;
+            border-radius: 7px;
+            background: #0f172a;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .forgot {
+            text-align: right;
+            margin: -7px 0 20px;
+        }
+
+        .forgot a {
+            color: #38bdf8;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .success {
+            display: block;
+            background: #052e1b;
+            border: 1px solid #166534;
+            color: #86efac;
+        }
+
+        .error {
+            display: block;
+            background: #3f0d0d;
+            border: 1px solid #991b1b;
+            color: #fca5a5;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #9ca3af;
+            font-size: 13px;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="logo">
+                <h1>CyberCyclopedia</h1>
+            </div>
+
+            <p class="subtitle">
+                Welcome back! Login to your account.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <div class="forgot">
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+            </form>
+
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+            <div class="links">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+            <a href="index.html" class="home-link">
+                ← Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <script type="module">
+
+        import {
+            loginUser,
+            forgotPassword
+        } from "./auth.js";
+
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        const message =
+            document.getElementById("message");
+
+
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className = "message " + type;
+
+        }
+
+
+        // LOGIN FUNCTION
+
+        loginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+
+            loginButton.disabled = true;
+
+            loginButton.textContent = "Logging in...";
+
+            message.className = "message";
+
+
+            try {
+
+                await loginUser(email, password);
+
+                showMessage(
+                    "Login successful! Redirecting...",
+                    "success"
+                );
+
+                setTimeout(() => {
+
+                    window.location.href = "./index.html";
+
+                }, 1200);
+
+
+            } catch (error) {
+
+                console.error("Login error:", error);
+
+                showMessage(
+                    error.message || "Login failed. Please try again.",
+                    "error"
+                );
+
+            } finally {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent = "Login";
+
+            }
+
+        });
+
+
+        // FORGOT PASSWORD FUNCTION
+
+        document.getElementById("forgotPassword")
+            .addEventListener("click", async (event) => {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById("email").value.trim();
+
+
+                if (!email) {
+
+                    showMessage(
+                        "Please enter your email address first.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                try {
+
+                    await forgotPassword(email);
+
+                    showMessage(
+                        "Password recovery email sent. Please check your inbox.",
+                        "success"
+                    );
+
+                } catch (error) {
+
+                    console.error("Password recovery error:", error);
+
+                    showMessage(
+                        error.message || "Unable to send recovery email.",
+                        "error"
+                    );
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>
