@@ -205,8 +205,7 @@ export async function protectDashboard() {
 
     if (error || !data.session) {
 
-        window.location.href =
-            "/login.html"
+      window.location.href = "./login.html";
 
         return null;
     }
