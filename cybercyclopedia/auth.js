@@ -1,11 +1,13 @@
+?variant="document" title="CyberCyclopedia Authentication Module" id="83162"
 ```javascript
 // ==========================================
 // CYBERCYCLOPEDIA AUTHENTICATION
-// Supabase authentication module
+// Supabase Authentication Module
+// Version 2.0
 // ==========================================
 
 import { createClient } from
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 import {
     SUPABASE_URL,
@@ -19,22 +21,38 @@ import {
 
 export const supabase = createClient(
     SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
+    SUPABASE_PUBLISHABLE_KEY,
+    {
+        auth: {
+            autoRefreshToken: true,
+            persistSession: true,
+            detectSessionInUrl: true
+        }
+    }
 );
 
 
 // ==========================================
-// 1. USER SIGNUP
+// 1. USER REGISTRATION
 // ==========================================
 
 export async function signUpUser(email, password) {
 
     const { data, error } = await supabase.auth.signUp({
-        email: email,
-        password: password
+
+        email: email.trim().toLowerCase(),
+
+        password: password,
+
+        options: {
+            emailRedirectTo:
+                window.location.origin + "/login.html"
+        }
+
     });
 
     if (error) {
+        console.error("Registration error:", error.message);
         throw error;
     }
 
@@ -48,12 +66,17 @@ export async function signUpUser(email, password) {
 
 export async function loginUser(email, password) {
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
+    const { data, error } =
+        await supabase.auth.signInWithPassword({
+
+            email: email.trim().toLowerCase(),
+
+            password: password
+
+        });
 
     if (error) {
+        console.error("Login error:", error.message);
         throw error;
     }
 
@@ -75,9 +98,11 @@ export async function loginWithGoogle() {
             options: {
                 redirectTo: window.location.origin
             }
+
         });
 
     if (error) {
+        console.error("Google login error:", error.message);
         throw error;
     }
 
@@ -94,8 +119,11 @@ export async function logoutUser() {
     const { error } = await supabase.auth.signOut();
 
     if (error) {
+        console.error("Logout error:", error.message);
         throw error;
     }
+
+    window.location.href = "./login.html";
 
     return true;
 }
@@ -108,13 +136,13 @@ export async function logoutUser() {
 export async function getCurrentUser() {
 
     const { data, error } =
-        await supabase.auth.getUser();
+        await supabase.auth.getSession();
 
     if (error) {
         throw error;
     }
 
-    return data.user;
+    return data.session?.user || null;
 }
 
 
@@ -126,15 +154,16 @@ export async function forgotPassword(email) {
 
     const { data, error } =
         await supabase.auth.resetPasswordForEmail(
-            email,
+            email.trim().toLowerCase(),
             {
                 redirectTo:
                     window.location.origin +
-                   "/reset-password.html"
+                    "/reset-password.html"
             }
         );
 
     if (error) {
+        console.error("Password recovery error:", error.message);
         throw error;
     }
 
@@ -150,10 +179,13 @@ export async function updatePassword(newPassword) {
 
     const { data, error } =
         await supabase.auth.updateUser({
+
             password: newPassword
+
         });
 
     if (error) {
+        console.error("Password update error:", error.message);
         throw error;
     }
 
@@ -162,7 +194,7 @@ export async function updatePassword(newPassword) {
 
 
 // ==========================================
-// 8. AUTHENTICATION STATE
+// 8. AUTHENTICATION STATE LISTENER
 // ==========================================
 
 export function listenToAuthChanges(callback) {
@@ -174,6 +206,7 @@ export function listenToAuthChanges(callback) {
 
         }
     );
+
 }
 
 
@@ -205,11 +238,37 @@ export async function protectDashboard() {
 
     if (error || !data.session) {
 
-      window.location.href = "./login.html";
+        window.location.href = "./login.html";
 
         return null;
+
     }
 
     return data.session.user;
 }
+
+
+// ==========================================
+// 11. CHECK AUTHENTICATION
+// ==========================================
+
+export async function isAuthenticated() {
+
+    const { data, error } =
+        await supabase.auth.getSession();
+
+    if (error) {
+        return false;
+    }
+
+    return !!data.session;
+
+}
+
+
+// ==========================================
+// AUTHENTICATION MODULE READY
+// ==========================================
+
+console.log("CyberCyclopedia Authentication Ready");
 ```
