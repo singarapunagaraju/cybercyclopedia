@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Register | CyberCyclopedia</title>
+    <meta name="description" content="Create your CyberCyclopedia account and start learning cybersecurity.">
+
+    <title>Create Account | CyberCyclopedia</title>
 
     <style>
         * {
@@ -21,18 +24,18 @@
             font-family: Arial, Helvetica, sans-serif;
             background: #0b1120;
             color: #ffffff;
+            padding: 20px;
         }
 
         .container {
             width: 100%;
-            max-width: 420px;
-            padding: 20px;
+            max-width: 440px;
         }
 
         .card {
             background: #111827;
             border: 1px solid #263244;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 32px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
         }
@@ -63,7 +66,7 @@
 
         input {
             width: 100%;
-            padding: 12px 14px;
+            padding: 13px 14px;
             margin-bottom: 18px;
             border: 1px solid #374151;
             border-radius: 7px;
@@ -79,7 +82,7 @@
 
         button {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             border: none;
             border-radius: 7px;
             background: #2563eb;
@@ -87,6 +90,7 @@
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
+            transition: background 0.2s;
         }
 
         button:hover {
@@ -101,10 +105,11 @@
         .message {
             display: none;
             margin-top: 18px;
-            padding: 12px;
+            padding: 13px;
             border-radius: 7px;
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .success {
@@ -128,15 +133,22 @@
             font-size: 14px;
         }
 
-        .login-link a {
+        a {
             color: #38bdf8;
             text-decoration: none;
         }
 
-        .login-link a:hover {
+        a:hover {
             text-decoration: underline;
         }
+
+        .back-home {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
     </style>
+
 </head>
 
 <body>
@@ -150,7 +162,7 @@
             </div>
 
             <p class="subtitle">
-                Create your account
+                Create your account and start learning cybersecurity.
             </p>
 
             <form id="registerForm">
@@ -173,7 +185,7 @@
                     id="password"
                     name="password"
                     placeholder="Create a password"
-                    minlength="6"
+                    minlength="8"
                     required
                     autocomplete="new-password"
                 >
@@ -184,8 +196,8 @@
                     type="password"
                     id="confirmPassword"
                     name="confirmPassword"
-                    placeholder="Enter password again"
-                    minlength="6"
+                    placeholder="Confirm your password"
+                    minlength="8"
                     required
                     autocomplete="new-password"
                 >
@@ -205,12 +217,17 @@
 
             <div class="login-link">
                 Already have an account?
-                <a href="login.html">Login</a>
+                <a href="./login.html">Sign In</a>
+            </div>
+
+            <div class="back-home">
+                <a href="./index.html">← Back to Homepage</a>
             </div>
 
         </div>
 
     </div>
+
 
     <script type="module">
 
@@ -231,12 +248,17 @@
             message.textContent = text;
 
             message.className = "message " + type;
+
         }
 
 
         registerForm.addEventListener("submit", async (event) => {
 
             event.preventDefault();
+
+            if (registerButton.disabled) {
+                return;
+            }
 
             const email =
                 document.getElementById("email").value.trim();
@@ -248,14 +270,27 @@
                 document.getElementById("confirmPassword").value;
 
 
-            if (password !== confirmPassword) {
+            if (password.length < 8) {
 
                 showMessage(
-                    "Passwords do not match.",
+                    "Password must contain at least 8 characters.",
                     "error"
                 );
 
                 return;
+
+            }
+
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "Passwords do not match. Please try again.",
+                    "error"
+                );
+
+                return;
+
             }
 
 
@@ -270,17 +305,25 @@
 
                 const data = await signUpUser(email, password);
 
-                if (data.user && !data.session) {
+                if (!data.user) {
+
+                    throw new Error(
+                        "Registration could not be completed. Please try again."
+                    );
+
+                }
+
+                if (data.session) {
 
                     showMessage(
-                        "Account created! Please check your email and confirm your account before logging in.",
+                        "Account created successfully! You are now registered.",
                         "success"
                     );
 
                 } else {
 
                     showMessage(
-                        "Registration successful! Your account has been created.",
+                        "Registration successful! Please check your email and click the verification link before signing in.",
                         "success"
                     );
 
@@ -310,4 +353,6 @@
     </script>
 
 </body>
+
 </html>
+```
