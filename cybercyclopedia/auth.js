@@ -1,5 +1,3 @@
-?variant="document" title="CyberCyclopedia Authentication Module" id="83162"
-```javascript
 // ==========================================
 // CYBERCYCLOPEDIA AUTHENTICATION
 // Supabase Authentication Module
@@ -271,4 +269,3 @@ export async function isAuthenticated() {
 // ==========================================
 
 console.log("CyberCyclopedia Authentication Ready");
-```
