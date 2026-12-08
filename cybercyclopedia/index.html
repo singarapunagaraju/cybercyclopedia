@@ -461,10 +461,26 @@
     </div>
   </footer>
 
-\<script src="script.js">\</script>
+<script src="script.js"></script>
 
-\<script type="module">     import { getCurrentUser } from "./auth.js";      async function protectHomepage() {         try {             const user = await getCurrentUser();              if (!user) {                 window\.location.replace("./login.html");             }         } catch (error) {             console.error("Authentication check failed:", error);             window\.location.replace("./login.html");         }     }      protectHomepage(); \</script>
+<script type="module">
+    import { getCurrentUser } from "./auth.js";
 
-\</body>
+    async function protectHomepage() {
+        try {
+            const user = await getCurrentUser();
+
+            if (!user) {
+                window.location.replace("./login.html");
+            }
+        } catch (error) {
+            console.error("Authentication check failed:", error);
+            window.location.replace("./login.html");
+        }
+    }
+
+    protectHomepage();
+</script>
+</body>
   
 </html>
