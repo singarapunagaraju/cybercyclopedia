@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberCyclopedia | Article</title>
+
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" href="./assets/favicon.svg">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container nav-wrap">
+
+        <a class="brand" href="./index.html">
+            <span class="brand-mark">⛨</span>
+            <span class="brand-name">
+                Cyber<span>Cyclopedia</span>
+                <small>EXPLORE • LEARN • SECURE</small>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <button id="logoutButton" class="button button-primary">
+                Logout
+            </button>
+        </nav>
+
+    </div>
+</header>
+
+<main class="section">
+    <article class="container" style="max-width:780px">
+
+        <p class="section-kicker">CYBERCYCLOPEDIA LEARNING</p>
+
+        <h1 id="articleTitle">Loading article...</h1>
+
+        <p class="hero-lede" id="articleExcerpt"></p>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:35px 0">
+
+        <div id="articleContent"></div>
+
+        <p id="statusMessage"></p>
+
+        <a class="button button-primary" href="./index.html">
+            ← Back to Home
+        </a>
+
+    </article>
+</main>
+
+<script type="module">
+
+import {
+    supabase,
+    getCurrentUser,
+    logoutUser
+} from "./auth.js";
+
+const titleElement = document.getElementById("articleTitle");
+const excerptElement = document.getElementById("articleExcerpt");
+const contentElement = document.getElementById("articleContent");
+const statusElement = document.getElementById("statusMessage");
+
+async function loadArticle() {
+
+    try {
+
+        // 1. Check whether the visitor is logged in
+        const user = await getCurrentUser();
+
+        if (!user) {
+            window.location.href = "./login.html";
+            return;
+        }
+
+        // 2. Read article slug from the URL
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get("slug");
+
+        if (!slug) {
+            titleElement.textContent = "Article not found";
+            return;
+        }
+
+        // 3. Request article from Supabase
+        const { data, error } = await supabase
+            .from("protected_articles")
+            .select("title, excerpt, content_html")
+            .eq("slug", slug)
+            .single();
+
+        if (error) {
+            throw error;
+        }
+
+        // 4. Display the article
+        document.title = data.title + " | CyberCyclopedia";
+
+        titleElement.textContent = data.title;
+        excerptElement.textContent = data.excerpt || "";
+
+        contentElement.innerHTML = data.content_html;
+
+    } catch (error) {
+
+        console.error("Article loading error:", error);
+
+        titleElement.textContent = "Unable to load article";
+
+        statusElement.textContent =
+            "Something went wrong while loading this article. Please try again.";
+
+    }
+
+}
+
+// Logout button
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    try {
+        await logoutUser();
+    } catch (error) {
+        alert("Logout failed. Please try again.");
+    }
+});
+
+// Start
+loadArticle();
+
+</script>
+
+</body>
+</html>
